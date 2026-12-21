@@ -1,0 +1,23 @@
+Calculating the balancing angle is optional. There is not a lot of difference between the balancing angles of individual MinSegs. However, for completeness, this information is provided so those that want to take the extra mile and understand how it is measured can do so.
+
+The general idea of this measurement is to not directly measure the balancing angle but instead take two measurements so that we can estimate the lower and higher bound of the balancing angle.
+
+Then we simply take the average of the higher and lower bound estimates. If both estimates contain a similar amount of error, the average of them will be extremely accurate as the errors approximately cancel out.
+
+As a reference for obtaining a similar error, we can use the gravity and try to find the spot where the MinSeg can stand up against a wall with minimum amount of support.
+
+1. Place the MinSeg so that it is leaning against a wall and only barely staying up by itself.
+2. Run the program measure_equ.slx
+3. Run the script calc_equ1.m
+
+4. Place the MinSeg against the same wall so that it is barely staying up by itself, this time facing the other way. If you first placed the back of the MinSeg against the wall, now you should have the face on the wall or vice versa.
+5. Run the program measure_equ.slx, again.
+6. Run the script calc_equ2.m
+
+Now you should have 2 files, EquTemp1.mat and EquTemp2.mat containing the bound estimates for the balancing angle.
+
+7. Run the script calc_equ3.m
+
+This script simply takes the average and stores the balancing angle to a mat so that it can be imported into programs later.
+
+8. Place your EquOffset.mat into the same folder with the rest of the lab files (folder containing LabA_..., LabB_... and LabC_... files).

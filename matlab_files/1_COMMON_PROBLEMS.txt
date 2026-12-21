@@ -1,0 +1,80 @@
+
+Table of contents:
+1. Program not building with Monitor & Tune
+2. No data in the workspace after Monitor & Tune
+3. Cannot program the robot (bad path)
+4. Robot not running the program
+
+---------------------------------------------------------------------------
+1. --------- PROGRAM NOT BUILDING WITH MONITOR & TUNE ---------
+
+Comment out the Send Serial Data subsystem within the Controller block.
+The subsystem needs control of the same com port on MinSeg side that the
+Monitor & Tune mode uses, therefore, they are not compatible with each
+others.
+
+---------------------------------------------------------------------------
+
+---------------------------------------------------------------------------
+2. --------- NO DATA IN THE WORKSPACE AFTER MONITOR & TUNE ---------
+
+The variables will come without the out. header, so if you named a variable
+as test and it reads out.test on the block your variable will be test and
+not out.test in your workspace when running with Monitor & Tune.
+
+If the variable is missing, you probably had the to workspace block as
+timeseries (default) and not structure with time. Open the to workspace
+blocks and make sure that the type is structure with time.
+
+---------------------------------------------------------------------------
+
+---------------------------------------------------------------------------
+3. --------- CANNOT PROGRAM THE ROBOT (BAD PATH) ---------
+
+The compiler (AVRDUDE), which is invoked by the Simulink toolchain does not
+like whitespaces or special characters in the path to the slx file. Try to
+name your workspace folders accordingly. The error this returns is not
+obvious so double check your path name to the slx file.
+
+---------------------------------------------------------------------------
+
+4. ---------  ROBOT NOT RUNNING THE PROGRAM ---------
+
+If you have successfully built a program on the robot and especially if you
+have been succesfull in running programs on the robot previously, but the
+Robot is still not running the program, check that overrun detection is
+enabled:
+
+- within a simulink program, choose the "HARDWARE" tab
+- open Hardware Settings
+- click Hardware Implementation
+- open the Target hardware resources arrow
+- click Overrun detection
+- make sure that it is enabled (tick in the box) and digital output is 13
+
+If these were not set, you need to program the robot again, oterwise you
+can continue with the following:
+
+- Check through the "window" in the MinSeg shield, where the red and black
+  power cables come through.
+
+- Unplug the USB cable with the computer.
+
+- When you restart or power the MinSeg via batteries, you should see an LED
+  blinking for around a second or two.
+
+- If everything works normally, the LED will turn off in a couple seconds.
+
+- If there are any LEDs constantly burning and not shutting off at all, the
+  CPU cannot keep up with the computation demands of the program.
+
+- Double check that the MinSeg was UNPLUGGED FROM USB for this test as the
+  LED that is used for the overrun detection is also used to signal RX/TX
+  transmissions with your computer over the USB cable!
+
+    => lower your control loop frequency!!!
+
+If all the LEDs are off and the robot is still not working,
+contact the project TA.
+
+---------------------------------------------------------------------------

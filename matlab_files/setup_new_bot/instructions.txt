@@ -1,0 +1,25 @@
+Preparation:
+REMOVE any batteries from the robot and have it on USB power.
+
+Step 1:
+Run the set_MPU_scaling.m script. - missing part -> run the SerialSettings.m (and given rights to port)
+
+Step 2:
+Connect the robot to a computer, put it flat on a flat table LED side facing upwards.
+Run the gyro_acc_autocalibrate.slx program under the similar named folder while holding the robot flat on the table facing the roof.
+The program will stop when it is ready.
+
+my instrs -> which MinSegLibrary_M2V3 -all
+
+Step 3:
+Run the calculate_offets.m script.
+If everything was done correctly, you should now have a file called OffsetData.mat!
+
+You can check the sensibility of the results by using the commnuications check program with the corresponding plot script.
+If the results are not making any sense, repeat steps 2 and 3.
+
+Step 4:
+Clear workspace with clc, clear (not must but makes it easier to observe).
+
+Step 5:
+Place the OffsetData.mat file inside the folder where you have the lab files. Replace the file if one already exists there.
